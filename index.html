@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Billiard Practice</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+
+      <div id="topbar" class="panel">
+        <div class="seg" id="mode-seg">
+          <button data-mode="shoot" class="on">ショット</button>
+          <button data-mode="place">配置</button>
+        </div>
+        <div class="seg" id="view-seg">
+          <button data-view="aim" class="on">エイム視点</button>
+          <button data-view="top">俯瞰</button>
+        </div>
+        <button id="undo" title="直前のショット前に戻す (Z)">↶ やり直し</button>
+        <label class="sel">ラック
+          <select id="rack"></select>
+        </label>
+        <label class="sel">ガイド
+          <select id="guide">
+            <option value="off">なし</option>
+            <option value="aim" selected>狙いのみ</option>
+            <option value="full">全予測</option>
+          </select>
+        </label>
+        <button id="settings-btn">⚙ 設定</button>
+      </div>
+
+      <div id="info" class="panel">
+        <div id="status"></div>
+        <div id="live"></div>
+        <div id="report"></div>
+      </div>
+
+      <div id="palette" class="panel hidden">
+        <div class="hint">クリック: 台に出す/戻す　ドラッグ: 移動</div>
+        <div id="palette-balls"></div>
+      </div>
+
+      <div id="controls" class="panel">
+        <div class="col">
+          <canvas id="spinpad" width="220" height="220"></canvas>
+          <div class="cap" id="spin-label">撞点: 中心</div>
+        </div>
+        <div class="col sliders">
+          <label>強さ <span id="power-val"></span>
+            <input id="power" type="range" min="0.3" max="8" step="0.05" value="2.5" />
+          </label>
+          <label>キュー仰角 <span id="elev-val"></span>
+            <input id="elev" type="range" min="0" max="60" step="0.5" value="5" />
+          </label>
+          <div class="fine">
+            <button data-fine="-1">◀◀</button>
+            <button data-fine="-0.1">◀</button>
+            <span id="aim-val"></span>
+            <button data-fine="0.1">▶</button>
+            <button data-fine="1">▶▶</button>
+          </div>
+          <button id="shoot">ショット</button>
+        </div>
+      </div>
+      <div id="gui"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
