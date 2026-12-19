@@ -12,8 +12,8 @@ npm run build    # dist/ に静的ファイルを出力
 
 ## GitHub Pages
 
-`main` への push で `.github/workflows/pages.yml` がテスト・ビルドし、GitHub Pages にデプロイする。
-初回のみリポジトリの Settings → Pages → Build and deployment → Source を **GitHub Actions** にする。
+`main` への push で `.github/workflows/pages.yml` がテスト・ビルドし、ビルド結果を `gh-pages` ブランチへ push する。
+Settings → Pages → Build and deployment → Source は **Deploy from a branch**、Branch は **gh-pages / (root)**。
 公開 URL: https://6in.github.io/billiard-engine/
 
 ## 操作
