@@ -10,6 +10,12 @@ npm test         # 物理の単体テスト
 npm run build    # dist/ に静的ファイルを出力
 ```
 
+## GitHub Pages
+
+`main` への push で `.github/workflows/pages.yml` がテスト・ビルドし、GitHub Pages にデプロイする。
+初回のみリポジトリの Settings → Pages → Build and deployment → Source を **GitHub Actions** にする。
+公開 URL: https://6in.github.io/billiard-engine/
+
 ## 操作
 
 | 操作 | PC | タッチ |
